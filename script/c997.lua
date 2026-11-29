@@ -33,7 +33,7 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 	Duel.Recover(p,Duel.GetLP(1-p)/2,REASON_EFFECT)
 end
 function s.spfilter(c,e,tp)
-	return c:IsType(TYPE_XYZ) and c:IsSetCard(SET_NUMBER) and c:IsCanBeSpecialSummoned(e,0,tp,true,true)
+	return c:IsType(TYPE_XYZ) and c:IsSetCard(SET_GALAXY) and c:IsCanBeSpecialSummoned(e,0,tp,true,true)
 end
 function s.sptg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
 	if chkc then return chkc:IsLocation(LOCATION_GRAVE) and chkc:IsControler(tp) and s.spfilter(chkc,e,tp) end
