@@ -25,7 +25,7 @@ function s.initial_effect(c)
 	e3:SetCountLimit(1)
 	e3:SetTarget(s.rfilter)
 	e3:SetValue(0x1)
-	Duel.RegisterEffect(e3)
+	c:RegisterEffect(e3)
 end
 function s.spcon(e,c)
 	if c==nil then return true end
