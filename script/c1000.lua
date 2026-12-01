@@ -5,6 +5,7 @@ function s.initial_effect(c)
 	local e1=Effect.CreateEffect(c)
 	e1:SetType(EFFECT_TYPE_SINGLE)
 	e1:SetCode(EFFECT_DOUBLE_TRIBUTE)
+	e1:SetValue(s.condition)
 	c:RegisterEffect(e1)
 	--special summon
 	local e2=Effect.CreateEffect(c)
@@ -53,4 +54,7 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp,c)
 end
 function s.rfilter(e,c)
 	return c:IsRace(RACE_FAIRY)
+end
+function s.condition(e,c)
+	return c:IsMonster()
 end
