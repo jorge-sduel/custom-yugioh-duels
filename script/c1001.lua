@@ -8,8 +8,8 @@ function s.initial_effect(c)
 	e3:SetType(EFFECT_TYPE_IGNITION)
 	e3:SetRange(LOCATION_GRAVE)
 	e3:SetCost(aux.bfgcost)
-	--e3:SetTarget(s.thtg)
-	--e3:SetOperation(s.thop)
+	e3:SetTarget(s.thtg)
+	e3:SetOperation(s.thop)
 	c:RegisterEffect(e3)
 	--special summon
 	local e5=Effect.CreateEffect(c)
@@ -24,8 +24,7 @@ function s.initial_effect(c)
 end
 s.listed_names={56784842}
 function s.thfilter(c)
-	return --[[c:IsCode(56784842) and]] 
-	c:IsAbleToHand()
+	return c:IsCode(56784842) and c:IsAbleToHand()
 end
 function s.thtg(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return Duel.IsExistingMatchingCard(s.thfilter,tp,LOCATION_DECK,0,1,nil) end
