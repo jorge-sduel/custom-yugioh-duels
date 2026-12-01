@@ -19,13 +19,14 @@ function s.initial_effect(c)
 	e5:SetCode(EFFECT_SPSUMMON_PROC)
 	e5:SetProperty(EFFECT_FLAG_UNCOPYABLE)
 	e5:SetRange(LOCATION_HAND)
-	e5:SetCountLimit(1,id,EFFECT_COUNT_CODE_OATH)
+	e5:SetCountLimit(1,id)
 	e5:SetCondition(s.spcon)
 	c:RegisterEffect(e5)
 end
 s.listed_names={56784842}
 function s.thfilter(c)
-	return c:IsCode(56784842) and c:IsAbleToHand()
+	return --[[c:IsCode(56784842) and]] 
+	c:IsAbleToHand()
 end
 function s.thtg(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return Duel.IsExistingMatchingCard(s.thfilter,tp,LOCATION_DECK,0,1,nil) end
