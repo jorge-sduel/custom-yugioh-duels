@@ -62,6 +62,7 @@ function s.con(e,tp,eg,ep,ev,re,r,rp)
 end
 function s.op(e,tp,eg,ep,ev,re,r,rp)
 	local tc=e:GetHandler():GetPreviousEquipTarget()
+	local atk=ev
 	local e1=Effect.CreateEffect(e:GetHandler())
 	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
 	e1:SetCode(EVENT_PRE_BATTLE_DAMAGE)
@@ -72,7 +73,7 @@ function s.op(e,tp,eg,ep,ev,re,r,rp)
 	local e5=Effect.CreateEffect(e:GetHandler())
 	e5:SetType(EFFECT_TYPE_FIELD)
 	e5:SetCode(EFFECT_UPDATE_ATTACK)
-	e5:SetValue(ev)
+	e5:SetValue(atk/2)
 	e5:SetReset(RESET_EVENT+0x1fe0000)
 	tc:RegisterEffect(e5)
 end
