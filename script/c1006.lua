@@ -80,6 +80,6 @@ end
 function s.damop(e,tp,eg,ep,ev,re,r,rp)
 	Duel.ChangeBattleDamage(tp,ev/2)
 end
-function s.val(e,tp,eg,ep,ev,re,r,rp)
+--[[function s.val(e,tp,eg,ep,ev,re,r,rp)
 	ev/2
-end
+end]]
