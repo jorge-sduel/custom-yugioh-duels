@@ -74,7 +74,7 @@ function s.op(e,tp,eg,ep,ev,re,r,rp)
 	local e5=Effect.CreateEffect(e:GetHandler())
 	e5:SetType(EFFECT_TYPE_SINGLE)
 	e5:SetCode(EFFECT_UPDATE_ATTACK)
-	e5:SetValue(eg/2)
+	e5:SetValue(s.val)
 	e5:SetReset(RESET_EVENT+0x1fe0000)
 	tc:RegisterEffect(e5)
 end
