@@ -61,20 +61,20 @@ function s.con(e,tp,eg,ep,ev,re,r,rp)
 	return Duel.IsTurnPlayer(1-tp) and Duel.GetBattleDamage(tp)>0
 end
 function s.op(e,tp,eg,ep,ev,re,r,rp)
-	local tc=e:GetHandler():GetPreviousEquipTarget()
+	--local tc=e:GetHandler():GetPreviousEquipTarget()
 		local e1=Effect.CreateEffect(e:GetHandler())
 	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
 	e1:SetCode(EVENT_PRE_BATTLE_DAMAGE)
 	e1:SetOperation(s.damop)
 	e1:SetReset(RESET_PHASE+PHASE_DAMAGE)
 	Duel.RegisterEffect(e1,tp)
---
+--[[
 	local e5=Effect.CreateEffect(e:GetHandler())
 	e5:SetType(EFFECT_TYPE_SINGLE)
 	e5:SetCode(EFFECT_UPDATE_ATTACK)
 	e5:SetValue(ev)
 	e5:SetReset(RESET_EVENT+0x1fe0000)
-	tc:RegisterEffect(e5)
+	tc:RegisterEffect(e5)]]
 end
 function s.damop(e,tp,eg,ep,ev,re,r,rp)
 	Duel.ChangeBattleDamage(tp,ev/2)
