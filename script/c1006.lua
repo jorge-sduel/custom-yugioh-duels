@@ -17,7 +17,7 @@ function s.initial_effect(c)
 	e2:SetRange(LOCATION_SZONE)
 	e2:SetCode(EVENT_PRE_DAMAGE_CALCULATE)
 	e2:SetCondition(s.con)
-	--e2:SetCost(s.cost)
+	e2:SetCost(s.cost)
 	e2:SetOperation(s.op)
 	c:RegisterEffect(e2)
 end
