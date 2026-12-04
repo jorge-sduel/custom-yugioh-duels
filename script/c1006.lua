@@ -61,7 +61,7 @@ function s.con(e,tp,eg,ep,ev,re,r,rp)
 	return Duel.IsTurnPlayer(1-tp) and Duel.GetBattleDamage(tp)>0
 end
 function s.op(e,tp,eg,ep,ev,re,r,rp)
-	local tc=e:GetHandler():GetFirstCardTarget()
+	local tc=e:GetHandler():GetPreviousEquipTarget()
 	local e1=Effect.CreateEffect(e:GetHandler())
 		e1:SetType(EFFECT_TYPE_FIELD)
 	e1:SetCode(EFFECT_CHANGE_DAMAGE)
@@ -76,7 +76,7 @@ function s.op(e,tp,eg,ep,ev,re,r,rp)
 	e5:SetCode(EFFECT_UPDATE_ATTACK)
 	e5:SetValue(s.val)
 	e5:SetReset(RESET_EVENT+0x1fe0000)
-	tc:GetFirst():RegisterEffect(e5)
+	tc:RegisterEffect(e5)
 end
 function s.val(e,re,dam,r,rp,rc)
 	return math.floor(dam/2)
