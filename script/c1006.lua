@@ -62,14 +62,14 @@ function s.con(e,tp,eg,ep,ev,re,r,rp)
 end
 function s.op(e,tp,eg,ep,ev,re,r,rp)
 	local tc=e:GetHandler():GetPreviousEquipTarget()
-	local e1=Effect.CreateEffect(e:GetHandler())
+	--[[local e1=Effect.CreateEffect(e:GetHandler())
 	e1:SetType(EFFECT_TYPE_FIELD)
 	e1:SetCode(EFFECT_CHANGE_DAMAGE)
 	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
 	e1:SetTargetRange(1,0)
 	e1:SetValue(ev/2)
 	e1:SetReset(RESET_CHAIN)
-	Duel.RegisterEffect(e1,tp)
+	Duel.RegisterEffect(e1,tp)]] 
 --
 	local e5=Effect.CreateEffect(e:GetHandler())
 	e5:SetType(EFFECT_TYPE_SINGLE)
