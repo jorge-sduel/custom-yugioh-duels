@@ -1,4 +1,5 @@
 --
+local s,id=GetID()
 function s.initial_effect(c)
 	--xyz summon
 	Xyz.AddProcedure(c,nil,7,2,cs.ovfilter,aux.Stringid(id,0),2)
