@@ -29,8 +29,8 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp)
 	ht=Duel.GetFieldGroupCount(1-tp,LOCATION_HAND,0)
 	if ht<7 then 
 		Duel.Draw(1-tp,7-ht,REASON_EFFECT)
-	Duel.Recover(tp,d,REASON_EFFECT)
-	Duel.Recover(1-tp,d,REASON_EFFECT)
+	Duel.Recover(tp,1000,REASON_EFFECT)
+	Duel.Recover(1-tp,1000,REASON_EFFECT)
 --
 	local e1=Effect.CreateEffect(e:GetHandler())
 	e1:SetType(EFFECT_TYPE_FIELD)
