@@ -149,7 +149,7 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp)
 		e1:SetCode(EFFECT_SET_ATTACK_FINAL)
 		e1:SetReset(RESET_EVENT|RESETS_STANDARD_DISABLE)
 		e1:SetValue(a:GetAttack()/ct)
-		c:RegisterEffect(e1)
+		a:RegisterEffect(e1)
 			end 
 		end
 	end
