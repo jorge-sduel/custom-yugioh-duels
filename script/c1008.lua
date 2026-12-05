@@ -139,15 +139,17 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.GetFieldGroup(tp,LOCATION_REMOVED,LOCATION_REMOVED)
 	Duel.SendtoDeck(g,nil,SEQ_DECKSHUFFLE,REASON_EFFECT)
 	local ct=g:FilterCount(Card.IsLocation,nil,LOCATION_DECK)+1
-	if c:IsFaceup() and c:IsRelateToEffect(e) then	
-				Duel.BreakEffect()
-				Duel.CalculateDamage(a,c)		
+		local a=Duel.GetAttacker()
+		local ag=a:GetAttackableTarget()
+		if a:CanAttack() and not a:IsImmuneToEffect(e) and ag:IsContains(c) then
+			Duel.BreakEffect()
+			Duel.ChangeAttackTarget(c)		
 		local e1=Effect.CreateEffect(c)
 		e1:SetType(EFFECT_TYPE_SINGLE)
 		e1:SetCode(EFFECT_SET_ATTACK_FINAL)
 		e1:SetReset(RESET_EVENT|RESETS_STANDARD_DISABLE)
 		e1:SetValue(a:GetAttack()/ct)
-		a:RegisterEffect(e1)
+		c:RegisterEffect(e1)
 			end 
 		end
 	end
