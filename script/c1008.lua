@@ -68,7 +68,7 @@ function s.initial_effect(c)
 	e8:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_O)
 	e8:SetCode(EVENT_ATTACK_ANNOUNCE)
 	e8:SetRange(LOCATION_EXTRA)
-	e8:SetCondition(s.condition)
+	e8:SetCondition(s.condition2)
 	e8:SetTarget(s.target)
 	e8:SetOperation(s.operation)
 	c:RegisterEffect(e8)
@@ -121,8 +121,9 @@ end
 function s.atktarget(e,c)
 	return c:GetAttackAnnouncedCount()
 end
-function s.condition(e,tp,eg,ep,ev,re,r,rp)
-	return Duel.GetAttacker():GetControler()~=tp and Duel.GetAttackTarget()==nil
+function s.condition2(e,tp,eg,ep,ev,re,r,rp)
+	local at=Duel.GetAttacker()
+	return at:GetControler()~=tp and Duel.GetAttackTarget()==nil
 end
 function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
