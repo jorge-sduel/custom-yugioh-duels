@@ -119,7 +119,7 @@ function s.condition(e,c)
 	return c:IsLevelAbove(7)
 end
 function s.atktarget(e,c)
-	return c:GetAttackAnnouncedCount()
+	return not c:GetAttackAnnouncedCount()
 end
 function s.condition2(e,tp,eg,ep,ev,re,r,rp)
 	local at=Duel.GetAttacker()
@@ -138,15 +138,17 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp)
 		if a:CanAttack() and not a:IsImmuneToEffect(e) then
 	local g=Duel.GetFieldGroup(tp,LOCATION_REMOVED,LOCATION_REMOVED)
 	Duel.SendtoDeck(g,nil,SEQ_DECKSHUFFLE,REASON_EFFECT)
-	local ct=g:FilterCount(Card.IsLocation,nil,LOCATION_DECK)
+	local ct=g:FilterCount(Card.IsLocation,nil,LOCATION_DECK)+1
 	if c:IsFaceup() and c:IsRelateToEffect(e) then
+		
+		Duel.CalculateDamage(a,c)		
 		local e1=Effect.CreateEffect(c)
 		e1:SetType(EFFECT_TYPE_SINGLE)
 		e1:SetCode(EFFECT_SET_ATTACK_FINAL)
 		e1:SetReset(RESET_EVENT|RESETS_STANDARD_DISABLE)
-		e1:SetValue(a:GetAttack()/(ct+1))
+		e1:SetValue(a:GetAttack()/ct)
 		a:RegisterEffect(e1)
-		Duel.CalculateDamage(a,c)
+		
 			end 
 		end
 	end
