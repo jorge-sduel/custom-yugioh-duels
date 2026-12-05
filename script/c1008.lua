@@ -52,7 +52,7 @@ function s.initial_effect(c)
 		local e6=Effect.CreateEffect(c)
 		e6:SetType(EFFECT_TYPE_SINGLE)
 		e6:SetCode(EFFECT_TRIPLE_TRIBUTE)
-		e6:SetValue(aux.TargetBoolFunction(Card.IsRace,RACE_DIVINEBEAST))
+		e6:SetValue(aux.TargetBoolFunction(Card.IsRace,RACE_DIVINE))
 		c:RegisterEffect(e6)
 	--cannot attack
 	local e7=Effect.CreateEffect(c)
