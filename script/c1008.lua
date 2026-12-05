@@ -146,6 +146,7 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp)
 		e1:SetReset(RESET_EVENT|RESETS_STANDARD_DISABLE)
 		e1:SetValue(a:GetAttack()/(ct+1))
 		a:RegisterEffect(e1)
+		Duel.CalculateDamage(a,c)
 			end 
 		end
 	end
