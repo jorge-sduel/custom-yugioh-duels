@@ -119,7 +119,7 @@ function s.condition(e,c)
 	return c:IsLevelAbove(7)
 end
 function s.atktarget(e,c)
-	return not c:GetAttackAnnouncedCount()
+	return c:GetAttackAnnouncedCount()==1
 end
 function s.condition2(e,tp,eg,ep,ev,re,r,rp)
 	local at=Duel.GetAttacker()
