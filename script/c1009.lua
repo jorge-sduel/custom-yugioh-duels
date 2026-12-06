@@ -40,7 +40,8 @@ function s.initial_effect(c)
 	e4:SetOperation(s.mtop)
 	c:RegisterEffect(e4)
 end
-function s.atcon(e,c)
+function s.atcon(e)
+	local c=e:GetHandler()
 	return Duel.IsExistingMatchingCard(aux.FaceupFilter(Card.IsRace,RACE_FAIRY),c:GetControler(),LOCATION_MZONE,0,1,nil) 
 end
 function s.condition(e,tp,eg,ep,ev,re,r,rp)
