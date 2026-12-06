@@ -60,7 +60,7 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp)
 	end
 end
 function s.indes(e,c)
-	return c:GetAttack()==e:GetHandler():GetAttack()
+	return c:GetAttack()==c:GetAttack()
 end
 function s.rmop(e,tp,eg,ep,ev,re,r,rp)
 	Duel.Remove(e:GetHandler(),POS_FACEUP,REASON_EFFECT)
