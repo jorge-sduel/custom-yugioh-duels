@@ -27,13 +27,12 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 	if tc then
 		local atk=tc:GetAttack()
 		if Duel.SpecialSummonStep(tc,0,tp,tp,false,false,POS_FACEUP) then
-			local e1=Effect.CreateEffect(e:GetHandler())
-			e1:SetType(EFFECT_TYPE_SINGLE)
-			e1:SetProperty(EFFECT_FLAG_IGNORE_IMMUNE)
-			e1:SetRange(LOCATION_MZONE)
-			e1:SetCode(EFFECT_DOUBLE_TRIBUTE)
-			e1:SetReset(RESET_EVENT|RESETS_STANDARD)
-			tc:RegisterEffect(e1)
+					local e1=Effect.CreateEffect(e:GetHandler())
+		e1:SetType(EFFECT_TYPE_SINGLE)
+		e1:SetCode(EFFECT_DOUBLE_TRIBUTE)
+		e1:SetValue(s.condition)
+		e1:SetReset(RESET_EVENT+0x1fe0000)
+		tc:RegisterEffect(e1)
 		end
 		Duel.SpecialSummonComplete()
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
@@ -47,4 +46,6 @@ end
 function s.filter2(c)
 	return c:IsMonster() and c:IsRace(RACE_FAIRY) and c:IsLevelAbove(7) and c:IsAbleToHand()
 end
-
+function s.con(e,c)
+	return c:IsMonster()
+end
