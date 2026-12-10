@@ -71,5 +71,5 @@ function s.con(e)
 	return Duel.IsTurnPlayer(e:GetHandlerPlayer()) and Duel.IsBattlePhase()
 end
 function s.val2(e,c)
-	return c:GetBaseAttack()
+	return c:GetBaseAttack()*1
 end
