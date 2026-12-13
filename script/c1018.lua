@@ -2,6 +2,8 @@
 local s,id=GetID()
 function s.initial_effect(c)
 	local e1=Fusion.CreateSummonEff(c,aux.FilterBoolFunction(Card.IsRace,RACE_FAIRY),Fusion.OnFieldMat,s.fextra,Fusion.BanishMaterial,nil,nil,nil,nil,nil,nil,nil,nil,nil,s.extratg)
+	e1:SetType(EFFECT_TYPE_IGNITION)
+	e1:SetCost(Cost.SelfBanish)
 	e1:SetRange(LOCATION_GRAVE)
 	e1:SetCountLimit(1,{id,1})
 	c:RegisterEffect(e1)
