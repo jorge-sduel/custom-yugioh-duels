@@ -60,7 +60,7 @@ function s.filter(c,e,tp)
 	return c:IsFaceup() and c:GetLevel() >= 0 and c:IsType(TYPE_SYNCHRO) and Duel.GetLocationCountFromEx(tp,tp,c)>0
 		and Duel.IsExistingMatchingCard(s.tfilter,tp,LOCATION_EXTRA,0,1,nil,c:GetRace(),e,tp,c:GetLevel())
 end
-function c249000211.target2(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+function s.target2(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
 	if chkc then return chkc:IsControler(tp) and chkc:IsLocation(LOCATION_MZONE) and s.filter(chkc,e,tp) end
 	if chk==0 then return Duel.IsExistingTarget(s.filter,tp,LOCATION_MZONE,0,1,nil,e,tp) end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
