@@ -70,7 +70,7 @@ function s.con(e)
 end
 function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
-	local ct=c:GetCounter(0x1105)
+	local ct=1
 	if chk==0 then
 		--if e:GetLabel()~=100 then return false end
 		e:SetLabel(0)
@@ -85,7 +85,7 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp,chk)
 	local ct=c:GetFlagEffectLabel(id)
 	local seq=Duel.GetChainInfo(0,CHAININFO_TARGET_PARAM)
 	local tc=Duel.GetFieldCard(1-tp,LOCATION_MZONE,seq)
-	if tc then Duel.NegateRelatedChain(tc,RESET_TURN_SET) end
+	--if tc then Duel.NegateRelatedChain(tc,RESET_TURN_SET) end
 	local e1=Effect.CreateEffect(c)
 	e1:SetType(EFFECT_TYPE_FIELD)
 	e1:SetCode(EFFECT_DISABLE)
