@@ -70,19 +70,19 @@ function s.con(e)
 end
 function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
-	local ct=1
+	--local ct=1
 	if chk==0 then
 		--if e:GetLabel()~=100 then return false end
 		e:SetLabel(0)
 		return 
 	end
-	c:RegisterFlagEffect(id,RESET_CHAIN,0,1,ct)
+	--c:RegisterFlagEffect(id,RESET_CHAIN,0,1,ct)
 	local zone=Duel.SelectFieldZone(tp,1,0,LOCATION_MZONE,0)
 	Duel.SetTargetParam(math.log(zone,2)-16)
 end
 function s.operation(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
-	local ct=c:GetFlagEffectLabel(id)
+	--local ct=c:GetFlagEffectLabel(id)
 	local seq=Duel.GetChainInfo(0,CHAININFO_TARGET_PARAM)
 	local tc=Duel.GetFieldCard(1-tp,LOCATION_MZONE,seq)
 	--if tc then Duel.NegateRelatedChain(tc,RESET_TURN_SET) end
@@ -93,10 +93,10 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp,chk)
 	e1:SetTargetRange(0,LOCATION_MZONE)
 	e1:SetTarget(s.eftg)
 	Duel.RegisterEffect(e1,tp)
-	local e2=e1:Clone()
+	--[[local e2=e1:Clone()
 	e2:SetCode(EFFECT_UPDATE_ATTACK)
 	e2:SetValue(-ct*500)
-	Duel.RegisterEffect(e2,tp)
+	Duel.RegisterEffect(e2,tp)]]
 	local e3=Effect.CreateEffect(c)
 	e3:SetDescription(aux.Stringid(id,2))
 	e3:SetType(EFFECT_TYPE_SINGLE)
