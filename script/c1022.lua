@@ -42,13 +42,17 @@ function s.thop(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.SelectMatchingCard(tp,s.filter,tp,LOCATION_DECK,0,3,3,nil)
 	if #g>0 then
 		Duel.SSet(tp,g)
+		local tc=g:GetFirst()
+	for tc in aux.Next(g) do
+		if tc:IsFacedown() then
 		local e1=Effect.CreateEffect(e:GetHandler())
 		e1:SetDescription(aux.Stringid(id,0))
 		e1:SetType(EFFECT_TYPE_SINGLE)
 		e1:SetCode(EFFECT_TRAP_ACT_IN_SET_TURN)
 		e1:SetProperty(EFFECT_FLAG_SET_AVAILABLE)
 		e1:SetReset(RESET_EVENT|RESETS_STANDARD)
-		g:RegisterEffect(e1)
+		tc:RegisterEffect(e1)
+			end 
 	end
 end
 function s.efilter(e,te)
