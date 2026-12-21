@@ -60,6 +60,10 @@ function s.sumsuc(e,tp,eg,ep,ev,re,r,rp)
 	if e:GetHandler():GetSummonType()~=SUMMON_TYPE_SYNCHRO then return end
 	Duel.SetChainLimitTillChainEnd(aux.FALSE)
 end
+function s.leaveChk(c,category)
+	local ex,tg=Duel.GetOperationInfo(0,category)
+	return ex and tg~=nil and tg:IsContains(c)
+end
 function s.imfilter(e,te)
 	local c=e:GetOwner()
 	return (c:GetDestination()>0 and c:GetReasonEffect()==te)
@@ -86,7 +90,7 @@ end
 function s.operation(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
 	--local ct=c:GetFlagEffectLabel(id)
-	local zone=Duel.SelectFieldZone(tp,1,0,LOCATION_SZONE,0)
+	local zone=Duel.SelectFieldZone(tp,1,0,LOCATION_MZONE,0)
 	Duel.SetTargetParam(math.log(zone,2)-16)
 	local seq=Duel.GetChainInfo(0,CHAININFO_TARGET_PARAM)
 	local tc=Duel.GetFieldCard(1-tp,LOCATION_MZONE,seq)
