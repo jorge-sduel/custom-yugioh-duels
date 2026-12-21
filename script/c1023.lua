@@ -75,7 +75,7 @@ function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
 end
 function s.operation(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
-	local seq=Duel.GetChainInfo(0,CHAININFO_TARGET_PARAM)
+	local seq=Duel.SelectFieldZone(tp,1,0,LOCATION_MZONE,0)
 	local tc=Duel.GetFieldCard(1-tp,LOCATION_MZONE,seq)
 	if tc then Duel.NegateRelatedChain(tc,RESET_TURN_SET) end
 	local e1=Effect.CreateEffect(c)
