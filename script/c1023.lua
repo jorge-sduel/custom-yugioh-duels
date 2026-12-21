@@ -77,7 +77,8 @@ function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
 		--return 
 	--end
 	--c:RegisterFlagEffect(id,RESET_CHAIN,0,1,ct)
-	local zone=Duel.SelectFieldZone(e:GetHandlerPlayer(),1,0,LOCATION_MZONE,0)
+	local zone=Duel.SelectDisableField(tp,1,LOCATION_MZONE|LOCATION_SZONE,LOCATION_MZONE|LOCATION_SZONE,0)
+	--Duel.SelectFieldZone(e:GetHandlerPlayer(),1,0,LOCATION_MZONE,0)
 	return
 	--Duel.SetTargetParam(math.log(zone,2)-16)
 end
