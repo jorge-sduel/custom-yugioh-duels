@@ -115,3 +115,6 @@ end
 function s.eftg(e,c)
 	return c:GetSequence()==e:GetLabel()
 end
+function s.descon(e)
+	return e:GetHandler():GetAttack()<1
+end
