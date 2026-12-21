@@ -72,7 +72,7 @@ function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
 	local ct=c:GetCounter(0x1105)
 	if chk==0 then
-		if e:GetLabel()~=100 then return false end
+		--if e:GetLabel()~=100 then return false end
 		e:SetLabel(0)
 		return 
 	end
