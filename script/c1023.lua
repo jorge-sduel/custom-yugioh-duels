@@ -16,7 +16,7 @@ function s.initial_effect(c)
 	e3:SetType(EFFECT_TYPE_QUICK_O)
 	e3:SetCode(EVENT_FREE_CHAIN)
 	e3:SetRange(LOCATION_MZONE)
-	--e3:SetTarget(s.target)
+	e3:SetTarget(s.target)
 	e3:SetOperation(s.operation)
 	c:RegisterEffect(e3)
 	--summon success
@@ -78,7 +78,7 @@ function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
 	end
 	--c:RegisterFlagEffect(id,RESET_CHAIN,0,1,ct)
 	local zone=Duel.SelectFieldZone(tp,1,0,LOCATION_MZONE,0)
-	Duel.SetTargetParam(math.log(zone,2)-16)
+	--Duel.SetTargetParam(math.log(zone,2)-16)
 end
 function s.operation(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
