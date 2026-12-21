@@ -71,11 +71,11 @@ end
 function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
 	--local ct=1
-	if chk==0 then
+	--if chk==0 then
 		--if e:GetLabel()~=100 then return false end
 		--e:SetLabel(0)
 		return 
-	end
+	--end
 	--c:RegisterFlagEffect(id,RESET_CHAIN,0,1,ct)
 	local zone=Duel.SelectFieldZone(e:GetHandlerPlayer(),1,0,LOCATION_MZONE,0)
 	--Duel.SetTargetParam(math.log(zone,2)-16)
