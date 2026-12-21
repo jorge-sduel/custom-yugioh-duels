@@ -1,5 +1,7 @@
 --
-function s.initial_effect(c)
+local s,id=GetID()
+function s.initial_effect(c)
+
 	c:EnableReviveLimit()
 	Synchro.AddProcedure(c,aux.FilterBoolFunctionEx(Card.IsType,TYPE_SYNCHRO),2,2,Synchro.NonTuner(Card.IsType,TYPE_SYNCHRO),1,1)
 	--spsummon condition
@@ -51,7 +53,8 @@ function s.initial_effect(c)
 	e7:SetCondition(s.descon)
 	e7:SetValue(4000)
 	c:RegisterEffect(e7)
-end
+end
+
 function s.sumsuc(e,tp,eg,ep,ev,re,r,rp)
 	if e:GetHandler():GetSummonType()~=SUMMON_TYPE_SYNCHRO then return end
 	Duel.SetChainLimitTillChainEnd(aux.FALSE)
