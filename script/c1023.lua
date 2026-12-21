@@ -74,10 +74,9 @@ function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then
 		if e:GetLabel()~=100 then return false end
 		e:SetLabel(0)
-		return c:IsReleasable()
+		return 
 	end
 	c:RegisterFlagEffect(id,RESET_CHAIN,0,1,ct)
-	Duel.Release(e:GetHandler(),REASON_COST)
 	local zone=Duel.SelectFieldZone(tp,1,0,LOCATION_MZONE,0)
 	Duel.SetTargetParam(math.log(zone,2)-16)
 end
