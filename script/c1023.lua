@@ -74,7 +74,7 @@ function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then
 		if e:GetLabel()~=100 then return false end
 		e:SetLabel(0)
-		return ct>0 and c:IsReleasable()
+		return c:IsReleasable()
 	end
 	c:RegisterFlagEffect(id,RESET_CHAIN,0,1,ct)
 	Duel.Release(e:GetHandler(),REASON_COST)
