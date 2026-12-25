@@ -83,7 +83,7 @@ function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
 	--end
 	--c:RegisterFlagEffect(id,RESET_CHAIN,0,1,ct)
 	local zone=Duel.SelectDisableField(tp,1,LOCATION_MZONE|LOCATION_SZONE,LOCATION_MZONE|LOCATION_SZONE,0)
-	--Duel.SelectFieldZone(e:GetHandlerPlayer(),1,0,LOCATION_MZONE,0)
+	--Duel.SelectFieldZone(e:GetHandlerPlayer(),1,0,LOCATION_ONFIELD,0)
 	return
 	Duel.SetTargetParam(math.log(zone,2)-16)
 end
@@ -99,7 +99,7 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp,chk)
 	e1:SetType(EFFECT_TYPE_FIELD)
 	e1:SetCode(EFFECT_DISABLE)
 	e1:SetLabel(seq)
-	e1:SetTargetRange(0,LOCATION_MZONE)
+	e1:SetTargetRange(0,LOCATION_ONFIELD)
 	e1:SetTarget(s.eftg)
 	Duel.RegisterEffect(e1,tp)
 	--[[local e2=e1:Clone()
