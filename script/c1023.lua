@@ -90,10 +90,10 @@ end
 function s.operation(e,tp,eg,ep,ev,re,r,rp,chk)
 	local c=e:GetHandler()
 	--local ct=c:GetFlagEffectLabel(id)
-	local zone=Duel.SelectFieldZone(tp,1,0,LOCATION_MZONE,0)
+	local zone=Duel.SelectFieldZone(tp,1,0,LOCATION_ONFIELD,0)
 	Duel.SetTargetParam(math.log(zone,2)-16)
 	local seq=Duel.GetChainInfo(0,CHAININFO_TARGET_PARAM)
-	local tc=Duel.GetFieldCard(1-tp,LOCATION_MZONE,seq)
+	local tc=Duel.GetFieldCard(1-tp,LOCATION_ONFIELD,seq)
 	--if tc then Duel.NegateRelatedChain(tc,RESET_TURN_SET) end
 	local e1=Effect.CreateEffect(c)
 	e1:SetType(EFFECT_TYPE_FIELD)
