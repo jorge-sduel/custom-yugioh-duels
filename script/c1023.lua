@@ -69,7 +69,7 @@ function s.imfilter(e,te)
 	if not te then return false end
 	local c=e:GetHandler()
 	local ec=te:GetHandler()
-	return te:IsHasCategory(CATEGORY_TOHAND+CATEGORY_DESTROY+CATEGORY_REMOVE+CATEGORY_TODECK+CATEGORY_RELEASE+CATEGORY_TOGRAVE+CATEGORY_FUSION_SUMMON) and (ec:IsHasCardTarget(c) or (te:IsHasType(EFFECT_TYPE_ACTIONS) and te:IsHasProperty(EFFECT_FLAG_CARD_TARGET) and c:IsRelateToEffect(te)))
+	return te:IsHasCategory(CATEGORY_TOHAND+CATEGORY_DESTROY+CATEGORY_REMOVE+CATEGORY_TODECK+CATEGORY_RELEASE+CATEGORY_TOGRAVE+CATEGORY_FUSION_SUMMON) and ((te:IsHasType(EFFECT_TYPE_ACTIONS) and c:IsRelateToEffect(te)))
 	end
 	--[[local c=e:GetOwner()
 	return (c:GetDestination()>0 and c:GetReasonEffect()==te)
@@ -103,6 +103,7 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp,chk)
 	if tc then Duel.NegateRelatedChain(tc,RESET_TURN_SET) end
 	local e1=Effect.CreateEffect(c)
 	e1:SetType(EFFECT_TYPE_FIELD)
+	e1:SetRange(LOCATION_MZONE)
 	e1:SetCode(EFFECT_DISABLE)
 	e1:SetLabel(seq)
 	e1:SetTargetRange(0,LOCATION_MZONE)
