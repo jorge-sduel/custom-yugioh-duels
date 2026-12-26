@@ -94,7 +94,7 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp,chk)
 	Duel.SetTargetParam(math.log(zone,2)-16)
 	local seq=Duel.GetChainInfo(0,CHAININFO_TARGET_PARAM)
 	local tc=Duel.GetFieldCard(1-tp,LOCATION_ONFIELD,seq)
-	--if tc then Duel.NegateRelatedChain(tc,RESET_TURN_SET) end
+	if tc then Duel.NegateRelatedChain(tc,RESET_TURN_SET) end
 	local e1=Effect.CreateEffect(c)
 	e1:SetType(EFFECT_TYPE_FIELD)
 	e1:SetCode(EFFECT_DISABLE)
