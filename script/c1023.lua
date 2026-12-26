@@ -65,11 +65,17 @@ function s.leaveChk(c,category)
 	return ex and tg~=nil and tg:IsContains(c)
 end
 function s.imfilter(e,te)
-	local c=e:GetOwner()
+	--function s.efilter(e,te)
+	if not te then return false end
+	local c=e:GetHandler()
+	local ec=te:GetHandler()
+	return te:IsHasCategory(CATEGORY_TOHAND+CATEGORY_DESTROY+CATEGORY_REMOVE+CATEGORY_TODECK+CATEGORY_RELEASE+CATEGORY_TOGRAVE+CATEGORY_FUSION_SUMMON) and (ec:IsHasCardTarget(c) or (te:IsHasType(EFFECT_TYPE_ACTIONS) and te:IsHasProperty(EFFECT_FLAG_CARD_TARGET) and c:IsRelateToEffect(te)))
+	end
+	--[[local c=e:GetOwner()
 	return (c:GetDestination()>0 and c:GetReasonEffect()==te)
 		or (s.leaveChk(c,CATEGORY_TOHAND) or s.leaveChk(c,CATEGORY_DESTROY) or s.leaveChk(c,CATEGORY_REMOVE)
 		or s.leaveChk(c,CATEGORY_TODECK) or s.leaveChk(c,CATEGORY_RELEASE) or s.leaveChk(c,CATEGORY_TOGRAVE))
-end
+end]]
 function s.con(e)
 	return Duel.IsTurnPlayer(e:GetHandlerPlayer())
 end
