@@ -30,11 +30,13 @@ function s.initial_effect(c)
 --
 	local e6=Effect.CreateEffect(c)
 	e6:SetType(EFFECT_TYPE_SINGLE)
-	e6:SetCode(EFFECT_CANNOT_DISABLE)
+	e6:SetCode(EFFECT_CANNOT_DISABLE)
+
 	c:RegisterEffect(e6)
 	local e7=Effect.CreateEffect(c)
 	e7:SetType(EFFECT_TYPE_SINGLE)
-	e7:SetCode(EFFECT_CANNOT_DISEFFECT)
+	e7:SetCode(EFFECT_CANNOT_DISEFFECT)
+
 	c:RegisterEffect(e7)
 --
 	--special summon
@@ -45,15 +47,16 @@ function s.initial_effect(c)
 	e8:SetProperty(EFFECT_FLAG_CARD_TARGET)
 	e8:SetCode(EVENT_SPSUMMON_SUCCESS)
 	e8:SetCondition(s.spcon)
-	e8:SetTarget(s.target)
-	e8:SetOperation(s.operation)
+	--e8:SetTarget(s.target)
+	e8:SetOperation(s.op)
 	c:RegisterEffect(e8)
 	--atk
 	local e9=Effect.CreateEffect(c)
 	e9:SetDescription(aux.Stringid(id,1))
 	--e7:SetCategory(CATEGORY_DAMAGE)
 	e9:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_F)
-	e9:SetCode(EVENT_ATTACK_ANNOUNCE)
+	e9:SetCode(EVENT_ATTACK_ANNOUNCE)
+
 	e9:SetTarget(s.damtg)
 	e9:SetOperation(s.damop)
 	c:RegisterEffect(e9)
