@@ -64,7 +64,7 @@ function s.initial_effect(c)
 	e10:SetRange(LOCATION_MZONE)
 	e10:SetCode(EVENT_PHASE+PHASE_END)
 	e10:SetCountLimit(1)
-	--e10:SetCondition(s.wincon)
+	e10:SetCondition(s.wincon)
 	e10:SetOperation(s.winop)
 	c:RegisterEffect(e10)
 end
@@ -128,7 +128,7 @@ function s.damop(e,tp,eg,ep,ev,re,r,rp)
 	Duel.SetLP(p,100)
 end
 function s.wincon(e,tp,eg,ep,ev,re,r,rp)
-	return (not e:GetHandler():GetBattledGroupCount()==0) and Duel.IsExistingMatchingCard(Card.IsSummonLocation,tp,0,LOCATION_MZONE,1,nil,LOCATION_EXTRA)
+	return  e:GetHandler():GetBattledGroupCount()>0 and Duel.IsExistingMatchingCard(Card.IsSummonLocation,tp,0,LOCATION_MZONE,1,nil,LOCATION_EXTRA)
 end
 function s.winop(e,tp,eg,ep,ev,re,r,rp)
 	Duel.Win(tp,0x1)
