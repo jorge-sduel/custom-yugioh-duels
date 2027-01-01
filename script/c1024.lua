@@ -31,12 +31,10 @@ function s.initial_effect(c)
 	local e6=Effect.CreateEffect(c)
 	e6:SetType(EFFECT_TYPE_SINGLE)
 	e6:SetCode(EFFECT_CANNOT_DISABLE)
-
 	c:RegisterEffect(e6)
 	local e7=Effect.CreateEffect(c)
 	e7:SetType(EFFECT_TYPE_SINGLE)
 	e7:SetCode(EFFECT_CANNOT_DISEFFECT)
-
 	c:RegisterEffect(e7)
 --
 	--special summon
@@ -56,20 +54,19 @@ function s.initial_effect(c)
 	--e7:SetCategory(CATEGORY_DAMAGE)
 	e9:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_F)
 	e9:SetCode(EVENT_ATTACK_ANNOUNCE)
-
 	e9:SetTarget(s.damtg)
 	e9:SetOperation(s.damop)
 	c:RegisterEffect(e9)
 	--win
 	local e10=Effect.CreateEffect(c)
-	e5:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
-	e5:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_DELAY+EFFECT_FLAG_UNCOPYABLE)
-	e5:SetRange(LOCATION_MZONE)
-	e5:SetCode(EVENT_PHASE+PHASE_END)
-	e5:SetCountLimit(1)
-	e5:SetCondition(s.wincon)
-	e5:SetOperation(s.winop)
-	c:RegisterEffect(e5)
+	e10:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e10:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_DELAY+EFFECT_FLAG_UNCOPYABLE)
+	e10:SetRange(LOCATION_MZONE)
+	e10:SetCode(EVENT_PHASE+PHASE_END)
+	e10:SetCountLimit(1)
+	e10:SetCondition(s.wincon)
+	e10:SetOperation(s.winop)
+	c:RegisterEffect(e10)
 end
 s.material_location=LOCATION_ONFIELD+LOCATION_GRAVE+LOCATION_HAND
 function s.ffilter(c,fc,sumtype,tp)
