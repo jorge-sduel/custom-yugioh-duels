@@ -73,7 +73,8 @@ function s.initial_effect(c)
 end
 s.material_location=LOCATION_ONFIELD+LOCATION_GRAVE+LOCATION_HAND
 function s.ffilter(c,fc,sumtype,tp)
-	return c:IsAttribute(ATTRIBUTE_LIGHT,fc,sumtype,tp) and (c:IsOnField() or c:IsLocation(LOCATION_HAND) or c:IsLocation(LOCATION_GRAVE)) and c:IsRace(RACE_FAIRY,fc,sumtype,tp)
+	return c:IsAttribute(ATTRIBUTE_LIGHT,fc,sumtype,tp) 
+	--and (c:IsOnField() or c:IsLocation(LOCATION_HAND) or c:IsLocation(LOCATION_GRAVE)) and c:IsRace(RACE_FAIRY,fc,sumtype,tp)
 end
 function s.sumsuc(e,tp,eg,ep,ev,re,r,rp)
 	if e:GetHandler():GetSummonType()~=SUMMON_TYPE_SYNCHRO then return end
