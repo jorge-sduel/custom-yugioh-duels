@@ -64,7 +64,7 @@ function s.initial_effect(c)
 	e10:SetRange(LOCATION_MZONE)
 	e10:SetCode(EVENT_PHASE+PHASE_END)
 	e10:SetCountLimit(1)
-	e10:SetCondition(s.wincon)
+	--e10:SetCondition(s.wincon)
 	e10:SetOperation(s.winop)
 	c:RegisterEffect(e10)
 end
