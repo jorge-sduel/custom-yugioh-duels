@@ -4,12 +4,12 @@ function s.initial_effect(c)
 	--fusion material
 	c:EnableReviveLimit()
 	Fusion.AddProcMixN(c,true,true,s.ffilter,12)
-	--[[spsummon condition
+	--spsummon condition
 	local e1=Effect.CreateEffect(c)
 	e1:SetType(EFFECT_TYPE_SINGLE)
 	e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
 	e1:SetCode(EFFECT_SPSUMMON_CONDITION)
-	c:RegisterEffect(e1)]]
+	c:RegisterEffect(e1)
 	local e2=Effect.CreateEffect(c)
 	e2:SetType(EFFECT_TYPE_SINGLE)
 	e2:SetCode(EFFECT_CANNOT_DISABLE_SPSUMMON)
@@ -36,7 +36,6 @@ function s.initial_effect(c)
 	e7:SetType(EFFECT_TYPE_SINGLE)
 	e7:SetCode(EFFECT_CANNOT_DISEFFECT)
 	c:RegisterEffect(e7)
---
 	--special summon
 	local e8=Effect.CreateEffect(c)
 	e8:SetDescription(aux.Stringid(id,0))
@@ -45,13 +44,11 @@ function s.initial_effect(c)
 	e8:SetProperty(EFFECT_FLAG_CARD_TARGET)
 	e8:SetCode(EVENT_SPSUMMON_SUCCESS)
 	e8:SetCondition(s.spcon)
-	--e8:SetTarget(s.target)
 	e8:SetOperation(s.op)
 	c:RegisterEffect(e8)
 	--atk
 	local e9=Effect.CreateEffect(c)
 	e9:SetDescription(aux.Stringid(id,1))
-	--e7:SetCategory(CATEGORY_DAMAGE)
 	e9:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_F)
 	e9:SetCode(EVENT_ATTACK_ANNOUNCE)
 	e9:SetTarget(s.damtg)
@@ -63,15 +60,13 @@ function s.initial_effect(c)
 	e10:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_DELAY+EFFECT_FLAG_UNCOPYABLE)
 	e10:SetRange(LOCATION_MZONE)
 	e10:SetCode(EVENT_PHASE+PHASE_END)
-	e10:SetCountLimit(1)
 	e10:SetCondition(s.wincon)
 	e10:SetOperation(s.winop)
 	c:RegisterEffect(e10)
 end
 s.material_location=LOCATION_ONFIELD+LOCATION_GRAVE+LOCATION_HAND
 function s.ffilter(c,fc,sumtype,tp)
-	return c:IsAttribute(ATTRIBUTE_LIGHT,fc,sumtype,tp) 
-	--and (c:IsOnField() or c:IsLocation(LOCATION_HAND) or c:IsLocation(LOCATION_GRAVE)) and c:IsRace(RACE_FAIRY,fc,sumtype,tp)
+	return c:IsAttribute(ATTRIBUTE_LIGHT,fc,sumtype,tp) and (c:IsOnField() or c:IsLocation(LOCATION_HAND) or c:IsLocation(LOCATION_GRAVE)) and c:IsRace(RACE_FAIRY,fc,sumtype,tp)
 end
 function s.sumsuc(e,tp,eg,ep,ev,re,r,rp)
 	if e:GetHandler():GetSummonType()~=SUMMON_TYPE_SYNCHRO then return end
@@ -131,5 +126,5 @@ function s.wincon(e,tp,eg,ep,ev,re,r,rp)
 	return  e:GetHandler():GetBattledGroupCount()>0 and Duel.IsExistingMatchingCard(Card.IsSummonLocation,tp,0,LOCATION_MZONE,1,nil,LOCATION_EXTRA)
 end
 function s.winop(e,tp,eg,ep,ev,re,r,rp)
-	Duel.Win(tp,0x1)
+	Duel.Win(tp,0x9f)
 end
